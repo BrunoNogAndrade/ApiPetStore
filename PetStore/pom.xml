@@ -119,6 +119,13 @@
                 <copy todir="${project.basedir}/relatorio-atual">
                   <fileset dir="${project.reporting.outputDirectory}/allure-maven-plugin"/>
                 </copy>
+                <!--  Lista das execucoes guardadas, lida pela pagina de indice  -->
+                <pathconvert property="lista.execucoes" pathsep=",">
+                  <dirset dir="${project.basedir}/historico" includes="relatorio-*"/>
+                  <map from="${project.basedir}/historico/relatorio-" to=""/>
+                </pathconvert>
+                <echo file="${project.basedir}/historico/execucoes.js" append="false">window.EXECUCOES = "${lista.execucoes}";</echo>
+                <copy file="${project.basedir}/src/test/resources/historico-indice.html" tofile="${project.basedir}/historico/index.html"/>
               </target>
             </configuration>
           </execution>
