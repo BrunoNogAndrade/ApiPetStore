@@ -99,6 +99,29 @@
               </target>
             </configuration>
           </execution>
+          <!--  Guarda cada execucao no historico e publica a ultima na raiz do projeto  -->
+          <execution>
+            <id>arquivar-execucao</id>
+            <phase>site</phase>
+            <goals>
+              <goal>run</goal>
+            </goals>
+            <configuration>
+              <target>
+                <tstamp>
+                  <format property="execucao.data" pattern="yyyy-MM-dd_HH-mm-ss"/>
+                </tstamp>
+                <echo message="Salvando o relatorio da execucao ${execucao.data}"/>
+                <copy todir="${project.basedir}/historico/relatorio-${execucao.data}">
+                  <fileset dir="${project.reporting.outputDirectory}/allure-maven-plugin"/>
+                </copy>
+                <delete dir="${project.basedir}/relatorio-atual" quiet="true"/>
+                <copy todir="${project.basedir}/relatorio-atual">
+                  <fileset dir="${project.reporting.outputDirectory}/allure-maven-plugin"/>
+                </copy>
+              </target>
+            </configuration>
+          </execution>
         </executions>
       </plugin>
     </plugins>

@@ -12,3 +12,7 @@ test-output/
 .allure/
 allure-results/
 allure-report/
+
+# Relatorios gerados em cada execucao
+relatorio-atual/
+historico/
