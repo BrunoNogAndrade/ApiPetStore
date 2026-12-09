@@ -1,8 +1,14 @@
 package JsonObjects;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class User {
 
     public int id;
+
+    // A API espera o campo "username".
+    @JsonProperty("username")
     public String nomeUsuario;
     public String firstName;
     public String lastName;
@@ -34,6 +40,7 @@ public class User {
         this.id = id;
     }
 
+    @JsonIgnore
     public String getNomeUsuario() {
         return nomeUsuario;
     }

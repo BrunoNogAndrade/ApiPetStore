@@ -47,7 +47,7 @@ public class TestesComDataDriven extends TestBase {
 
     @DataProvider(name = "petDataProviderCSV")
     public Iterator<Object[]> petDataProviderCSV() {
-        return Utils.csvProvider("src/test/java/org/example/petDataCSV.csv");
+        return Utils.csvProvider("src/test/java/MassaDeTeste/petDataCSV.csv");
     }
 
     @Test(dataProvider = "dataPetObjectPrvider")
@@ -105,6 +105,51 @@ public class TestesComDataDriven extends TestBase {
                 .post()
                 .then()
                 .statusCode(statusCode200);
+    }
+
+    @Test(dataProvider = "petDataProviderCSV")
+    public void CadastrarPetComSucessoDataDrivenCSV(String petId, String categoryId, String categoryName,
+                                                    String petName, String photoUrl, String tagId,
+                                                    String tagName, String status) {
+        Pet pet = new Pet(Integer.parseInt(petId),
+                new Category(Integer.parseInt(categoryId), categoryName),
+                petName,
+                new String[]{photoUrl},
+                new Tag[]{new Tag(Integer.parseInt(tagId), tagName)},
+                status);
+
+        int idCriado = 0;
+
+        try {
+            idCriado = given()
+                    .baseUri(UrlBase)
+                    .basePath("/pet")
+                    .header("content-type", "application/json")
+                    .body(pet)
+                    .when()
+                    .post()
+                    .then()
+                    .statusCode(statusCode200)
+                    .body("id", equalTo(pet.getId()),
+                            "name", equalTo(petName),
+                            "category.name", equalTo(categoryName),
+                            "photoUrls[0]", equalTo(photoUrl),
+                            "tags[0].name", equalTo(tagName),
+                            "status", equalTo(status))
+                    .extract().path("id");
+        } finally {
+            // Apaga o pet da massa, para o sandbox não acumular lixo entre execuções.
+            if (idCriado != 0) {
+                given()
+                        .baseUri(UrlBase)
+                        .basePath("/pet/{petId}")
+                        .pathParam("petId", idCriado)
+                        .when()
+                        .delete()
+                        .then()
+                        .statusCode(statusCode200);
+            }
+        }
     }
 
 

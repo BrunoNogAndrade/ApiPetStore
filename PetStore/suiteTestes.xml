@@ -1,10 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<suite name="SuiteTestes" parallel="false">
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="SuiteTestes">
+    <listeners>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+    </listeners>
     <test name="TestesPetStore">
         <classes>
-            <class name="org.example.ExerciciosTreinamento1"/>
-            <class name="org.example.ExerciciosTreinamento2"/>
-            <class name="org.example.TreinamentoRestAssured"/>
+            <class name="Testes.Testes"/>
+            <class name="Testes.TestesComDataDriven"/>
+            <class name="Testes.ExemploGetPostPetTest"/>
+            <class name="Testes.TestesUsuario"/>
+            <class name="Testes.TestesPet"/>
+            <class name="Testes.TestesLoja"/>
         </classes>
     </test>
 </suite>
